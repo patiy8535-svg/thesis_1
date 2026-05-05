@@ -1,0 +1,44 @@
+# --- Project artifacts ---------------------------------------------------
+data/
+results/
+
+# --- Python --------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual envs --------------------------------------------------------
+.venv/
+venv/
+env/
+.python-version
+
+# --- Tooling caches ------------------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Generated binary artifacts -----------------------------------------
+*.parquet
+*.png
+*.pdf
+*.svg
+
+# --- Notebooks -----------------------------------------------------------
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# --- OS / editor ---------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,103 @@
+[project]
+name = "evtol-features"
+version = "0.1.0"
+description = "Diagnostic feature extraction from the CMU eVTOL Battery Dataset (Bills et al., 2023) for predictive-maintenance research."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "MIT" }
+authors = [{ name = "Thesis author" }]
+
+dependencies = [
+    "numpy==2.1.3",
+    "pandas==2.2.3",
+    "scipy==1.14.1",
+    "scikit-learn==1.5.2",
+    "pyarrow==18.0.0",
+    "matplotlib==3.9.2",
+    "seaborn==0.13.2",
+    "tqdm==4.67.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "pytest-cov==6.0.0",
+    "ruff==0.8.4",
+    "nbstripout==0.8.1",
+    "pre-commit==4.0.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/evtol_features"]
+
+[tool.uv]
+package = true
+
+# ---------------------------------------------------------------------------
+# Ruff
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "N",   # pep8-naming
+    "D",   # pydocstyle
+    "NPY", # numpy-specific
+    "PD",  # pandas-vet
+    "RUF", # ruff-specific
+]
+ignore = [
+    "D100",  # missing module docstring (we add where needed)
+    "D104",  # missing public-package docstring
+    "D203",  # 1-blank-line-before-class (conflicts with D211)
+    "D213",  # multi-line-docstring-summary-second-line (conflicts with D212)
+    "PD901", # generic 'df' is fine in scripts
+    "N803",  # function arg names — battery formulas often use V, I, T
+    "N806",  # variable names — same reason
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501", "D", "B", "N802"]
+"scripts/**" = ["D"]
+"src/evtol_features/__init__.py" = ["D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["error::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["src/evtol_features"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+precision = 1
